@@ -1,0 +1,60 @@
+name: Android CI and Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Test and build debug APK
+        working-directory: android-app
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Prepare APK and checksum
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          apk="yeqi-g612-${TAG}.apk"
+          cp android-app/app/build/outputs/apk/debug/app-debug.apk "$apk"
+          sha256sum "$apk" > SHA256SUMS.txt
+
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          fail_on_unmatched_files: true
+          files: |
+            yeqi-g612-${{ github.ref_name }}.apk
+            SHA256SUMS.txt
+          body: |
+            ### 安装（Android 8–15，需支持 BLE）
+            下载附件中的 APK，对照 `SHA256SUMS.txt` 核验 SHA-256。打开 APK，按提示允许该来源安装应用。
+            此包使用 Debug 签名。若签名不同导致无法覆盖安装，请先备份数据再卸载旧版；卸载会清除本地设置。
+
+            ### Installation (Android 8–15 with BLE)
+            Download the attached APK and verify its SHA-256 against `SHA256SUMS.txt`. Open the APK and allow installation from this source if prompted.
+            This build is debug-signed. If a signature mismatch blocks the update, back up your data before uninstalling the old version. Uninstalling clears local settings.
