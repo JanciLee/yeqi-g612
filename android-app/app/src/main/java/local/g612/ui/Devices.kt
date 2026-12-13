@@ -18,7 +18,7 @@ internal fun Devices(control: Controller, access: (Device?) -> Unit) {
     Binding(control, enabled, access)
     WabiCard {
         Eyebrow("床垫方向校准")
-        if (busy) Note("正在调节，任务结束后才能更改方向。", TerracottaRed)
+        if (busy) Note("调节完成后即可更改方向。", TerracottaRed)
         val orientation = control.mapper.config
         OrientationDiagramCanvas(control.mapper)
         WabiSwitch("左右镜像互换", orientation.swapSides, enabled) {
@@ -29,7 +29,7 @@ internal fun Devices(control: Controller, access: (Device?) -> Unit) {
         WabiSwitch("首尾顺序翻转（床垫倒装）", orientation.reverseHeadFoot, enabled) {
             control.changeOrientation(orientation.copy(reverseHeadFoot = it))
         }
-        Note("1–6 区头尾颠倒摆放时，显示与控制按 6–1 区倒序对应。校准本身不会调压。")
+        Note("1–6 区头尾颠倒摆放时，画面与控制按 6–1 区对应，仅调整界面方向。")
     }
     WabiCard {
         Eyebrow("安全软限位")
@@ -39,7 +39,7 @@ internal fun Devices(control: Controller, access: (Device?) -> Unit) {
         WabiStepper(limits.low, 1500, limits.high - 500, enabled) { control.changeLimits(limits.copy(low = it)) }
         Text("上限", color = KaresansuiGold)
         WabiStepper(limits.high, limits.low + 500, 7500, enabled) { control.changeLimits(limits.copy(high = it)) }
-        Note("日常建议 1500–6500 Pa。限制适用于所有目标及恢复步骤，不代表实时气压上限。")
+        Note("日常建议 1500–6500 Pa，适用于所有目标设定与还原步骤。")
     }
     Diagnostics(control, enabled)
 }
@@ -63,7 +63,7 @@ private fun Binding(control: Controller, enabled: Boolean, access: (Device?) -> 
             if (!maintaining || phase == Phase.Uncertain || reconnecting) {
                 WabiButton("重新连接", enabled && phase != Phase.Connecting) { access(bound) }
             }
-        } else Note("尚未绑定，扫描后选择你的床垫。")
+        } else Note("轻点下方扫描，选择并绑定你的床垫。")
         if (maintaining || bound != null) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -89,7 +89,7 @@ private fun Binding(control: Controller, enabled: Boolean, access: (Device?) -> 
                 }
             }
         }
-        Note("后台保持连接，断线自动重连。使用原厂应用或更换床垫前请先断开；手动断开后需点重新连接。")
+        Note("后台静默保持连接，断线自动重连。切换其他控制方式或更换床垫前，请先断开连接。")
     }
 }
 
@@ -105,7 +105,7 @@ private fun Diagnostics(control: Controller, enabled: Boolean) {
         Text("${control.observe { it.phase.label }} · ${control.observe { it.message }}", color = CeladonMist)
         val settings = control.observe { it.settings.size }
         val live = control.observe { state -> state.live.count { it != null } }
-        Note("设定 $settings/16  ·  实时压力 $live/12")
+        Note("已同步 ${settings.coerceAtMost(12)}/12 区  ·  实时监测 $live/12 区")
         HorizontalDivider(thickness = .5.dp, color = SumiHairline)
         WabiSwitch("触觉反馈", control.haptics, enabled) { control.toggleHaptics() }
     }

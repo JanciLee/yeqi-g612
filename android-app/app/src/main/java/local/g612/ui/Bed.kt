@@ -29,22 +29,25 @@ internal fun Bed(control: Controller, scope: Scope, selected: Int?, switch: (Sco
     WabiScopePicker(scope, switch)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(if (chart) "实 时 墨 韵" else "床 榻 承 托", Modifier.weight(1f), letterSpacing = 1.5.sp)
-            Box(Modifier.heightIn(min = 40.dp).clip(PillShape).background(SumiSurface).border(Hairline, PillShape)
+            Text(if (chart) "实时压力" else "床榻承托", Modifier.weight(1f), letterSpacing = 2.sp)
+            Box(Modifier.heightIn(min = 38.dp).clip(PillShape).background(SumiSurface).border(Hairline, PillShape)
                 .clickable(role = Role.Button) { chart = !chart }.padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center) {
-                Text(if (chart) "压力图 ⇄ 舒适度" else "舒适度 ⇄ 压力图", color = KaresansuiGold, fontSize = 13.sp)
+                Text(if (chart) "切至舒适度" else "切至压力图", color = KaresansuiGold, fontSize = 13.sp)
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Note(if (chart) "● 实测 Pa" else "柔 · 青釉", CeladonMist)
-            Spacer(Modifier.weight(1f).height(1.dp).background(if (chart) SumiHairline else SumiTrack))
-            Note(if (chart) "┄ 目标 Pa" else "实 · 沙金", KaresansuiGold)
+            Note(if (chart) "● 实测 Pa" else "偏柔", CeladonMist)
+            Spacer(Modifier.weight(1f).height(if (chart) .75.dp else 1.5.dp).then(
+                if (chart) Modifier.background(SumiHairline) else Modifier.background(MineralGradient, PillShape).graphicsLayer { alpha = .38f }
+            ))
+            Note(if (chart) "┄ 目标 Pa" else "偏实", KaresansuiGold)
         }
     }
-    WabiCard(padding = 10.dp, gap = 2.dp) {
-        Spacer(Modifier.align(Alignment.CenterHorizontally).fillMaxWidth(.44f).height(3.dp).background(SumiHairline, PillShape))
-        Text("床头", Modifier.align(Alignment.CenterHorizontally), color = MossFaint,
+    WabiCard(padding = 12.dp, gap = 4.dp) {
+        Spacer(Modifier.height(2.dp))
+        Spacer(Modifier.align(Alignment.CenterHorizontally).fillMaxWidth(.42f).height(3.dp).background(SumiHairline, PillShape))
+        Text("床头", Modifier.align(Alignment.CenterHorizontally).padding(bottom = 4.dp), color = MossFaint,
             fontSize = 10.sp, lineHeight = 14.sp, letterSpacing = 3.sp)
         Box(Modifier.fillMaxWidth()) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -54,7 +57,7 @@ internal fun Bed(control: Controller, scope: Scope, selected: Int?, switch: (Sco
             if (scope == Scope.BOTH) FabricSeam(Modifier.matchParentSize())
         }
     }
-    Note("轻点分区，单次调节 500 Pa  ·  长按不连发")
+    Note("轻点分区可单步微调 500 Pa")
 }
 
 @Composable
@@ -111,14 +114,14 @@ private fun ZonePad(control: Controller, zone: Int, chart: Boolean, active: Bool
         .animateContentSize(tween(420)).heightIn(min = if (chart) 44.dp else 52.dp)
         .padding(horizontal = if (chart) 7.dp else 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(control.names[zone], Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 13.sp)
             if (chart) LiveValue(control, zone)
             Text("${goal ?: "—"}", color = KaresansuiGold, maxLines = 1,
                 fontSize = if (chart) 13.sp else 14.sp, fontWeight = FontWeight.Medium)
         }
         if (!chart) {
-            val fraction = (((goal ?: 1500) - 1500) / 6000f).coerceIn(0f, 1f)
+            val fraction = if (goal == null) 0f else (.06f + .94f * ((goal - 1500) / 6000f).coerceIn(0f, 1f))
             Box(Modifier.fillMaxWidth().height(3.dp).background(SumiTrack, PillShape)) {
                 Spacer(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(MineralGradient, PillShape))
             }

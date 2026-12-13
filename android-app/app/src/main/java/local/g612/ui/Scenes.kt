@@ -41,7 +41,7 @@ internal fun Scenes(control: Controller, scope: Scope, changeScope: (Scope) -> U
                 }
             }
         }
-        Note("点选后预览，长按确认本批。超出软限位 ${limits.low}–${limits.high} Pa 的档位不可选。")
+        Note("点选预览，长按 1 秒生效 · 当前可用范围 ${limits.low}–${limits.high} Pa")
     }
     WabiCard {
         Eyebrow("一键齐平  ·  ${scope.label}")
@@ -52,7 +52,7 @@ internal fun Scenes(control: Controller, scope: Scope, changeScope: (Scope) -> U
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("回溯上一步", style = WabiTypography.titleMedium)
-                Note("恢复上批已确认改动的分区（不受上方范围影响）")
+                Note("仅还原上次已确认改动的分区")
             }
             WabiButton("恢复", enabled, Modifier.width(68.dp), shape = PillShape, onClick = control::restore)
         }
@@ -94,9 +94,9 @@ private fun RowScope.Baseline(level: Firmness, withinLimits: Boolean, enabled: B
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically)) {
         Spacer(Modifier.size((14 + level.ordinal * 10).dp, 2.dp).background(color, PillShape))
-        Text(title, fontSize = 21.sp, lineHeight = 26.sp, fontWeight = FontWeight.Light)
-        Text("${level.pressure} Pa", fontSize = 13.sp)
-        Note(caption)
+        Text(title, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Light)
+        Text("${level.pressure} Pa", fontSize = 13.sp, color = KaresansuiGold)
+        Text(caption, fontSize = 11.sp, lineHeight = 15.sp, color = MossFaint)
     }
 }
 
@@ -162,7 +162,7 @@ internal fun DifferenceSheet(control: Controller, plan: Plan) {
                     }
                 }
             }
-            Note("每步等待设定回读。执行前保存完整快照。")
+            Note("逐步确认设定，执行前自动留存当前状态以便随时还原。")
             HoldToConfirm(control, plan)
             TextButton(onClick = control::dismiss, modifier = Modifier.fillMaxWidth()) { Text("取消", color = KareMuted) }
         }
@@ -185,7 +185,7 @@ private fun HoldToConfirm(control: Controller, plan: Plan) {
     }
     Box(Modifier.fillMaxWidth().height(56.dp).clip(PillShape)
         .background(if (allowed) SumiElevated else SumiTrack)
-        .border(1.dp, if (allowed) KaresansuiGold.copy(alpha = .65f) else SumiTrack, PillShape)
+        .border(1.dp, when { !allowed -> SumiTrack; started != null -> KaresansuiGold; else -> KaresansuiGold.copy(alpha = .65f) }, PillShape)
         .pointerInput(plan, allowed) {
             if (allowed) detectTapGestures(onPress = {
                 started = SystemClock.uptimeMillis()
@@ -199,8 +199,8 @@ private fun HoldToConfirm(control: Controller, plan: Plan) {
         }, contentAlignment = Alignment.Center) {
         Spacer(Modifier.align(Alignment.CenterStart).fillMaxHeight().fillMaxWidth(progress).background(KaresansuiGold))
         Text(when {
-            !enough -> "冷却额度不足 · 剩余 $remaining 步"
-            !allowed -> "冷却 $wait 秒"
+            !enough -> "近期调节频繁 · 剩余 $remaining 步"
+            !allowed -> "请稍候 $wait 秒"
             started != null -> "保持按住…"
             else -> "长按 1 秒确认本批"
         }, color = when { !allowed -> KareMuted; progress > .5f -> SumiBg; else -> KaresansuiGold },

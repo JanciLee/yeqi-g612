@@ -87,6 +87,7 @@ internal fun ConnectionBadge(control: Controller, brand: Boolean = false) {
         BreathingDot(phase, reconnecting)
         val status = if (reconnecting) "重连中" else phase.label
         Text(if (brand) "G612 · $status" else status, fontSize = 13.sp, maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             color = if (phase == Phase.Uncertain) TerracottaRed else KareMuted)
     }
 }
@@ -149,37 +150,42 @@ private fun Execution(control: Controller) {
             .clickable(role = Role.Button, onClick = control::stop), contentAlignment = Alignment.Center) {
             Text("停止后续调节", color = WashiInk, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 2.sp)
         }
-        Text("已发出的指令可能仍会生效", color = KareMuted, fontSize = 11.sp)
+        Text("将立即停止后续步骤，当前一步可能继续完成", color = KareMuted, fontSize = 11.sp)
     }
 }
 
 @Composable
 private fun Unlock(control: Controller) {
     var progress by remember { mutableFloatStateOf(0f) }
-    WabiCard(padding = 16.dp, border = BorderStroke(.75.dp, KaresansuiGold.copy(alpha = .35f))) {
-        Text("向右滑至尽头解锁  ·  闲置 30 秒回锁", color = KaresansuiGold, fontSize = 12.sp, letterSpacing = .5.sp)
-        Box(Modifier.fillMaxWidth().height(54.dp).clip(PillShape).background(SumiTrack).border(Hairline, PillShape)
-            .pointerInput(control) {
-                var fromLeft = false
-                detectHorizontalDragGestures(
-                    onDragStart = { fromLeft = it.x < size.width * .25f },
-                    onDragCancel = { progress = 0f },
-                    onDragEnd = {
-                        if (fromLeft && progress >= .95f) control.unlock()
-                        progress = 0f
+    Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)) {
+        WabiCard(padding = 16.dp, border = BorderStroke(.75.dp, KaresansuiGold.copy(alpha = .35f))) {
+            Text("向右滑至尽头解锁  ·  闲置 30 秒回锁", color = KaresansuiGold, fontSize = 12.sp, letterSpacing = .5.sp)
+            Box(Modifier.fillMaxWidth().height(54.dp).clip(PillShape).background(SumiTrack).border(Hairline, PillShape)
+                .pointerInput(control) {
+                    var fromLeft = false
+                    detectHorizontalDragGestures(
+                        onDragStart = { fromLeft = it.x < size.width * .25f },
+                        onDragCancel = { progress = 0f },
+                        onDragEnd = {
+                            if (fromLeft && progress >= .95f) control.unlock()
+                            progress = 0f
+                        }
+                    ) { change, _ ->
+                        if (fromLeft) {
+                            change.consume()
+                            val radius = 27.dp.toPx()
+                            progress = ((change.position.x - radius) / (size.width - 2 * radius).coerceAtLeast(1f)).coerceIn(0f, 1f)
+                        }
                     }
-                ) { change, _ ->
-                    if (fromLeft) {
-                        change.consume()
-                        val radius = 27.dp.toPx()
-                        progress = ((change.position.x - radius) / (size.width - 2 * radius).coerceAtLeast(1f)).coerceIn(0f, 1f)
-                    }
+                }) {
+                Spacer(Modifier.fillMaxHeight().fillMaxWidth(progress).background(GoldTint))
+                Text("向右滑动解锁", Modifier.align(Alignment.Center),
+                    color = MossFaint.copy(alpha = (1f - progress * 2f).coerceIn(0f, 1f)),
+                    fontSize = 12.sp, letterSpacing = 2.sp)
+                Box(Modifier.align(BiasAlignment(2f * progress - 1f, 0f)).padding(4.dp).size(46.dp)
+                    .background(KaresansuiGold, PillShape), contentAlignment = Alignment.Center) {
+                    WabiIcon(Glyph.Arrow, SumiBg)
                 }
-            }) {
-            Spacer(Modifier.fillMaxHeight().fillMaxWidth(progress).background(GoldTint))
-            Box(Modifier.align(BiasAlignment(2f * progress - 1f, 0f)).padding(4.dp).size(46.dp)
-                .background(KaresansuiGold, PillShape), contentAlignment = Alignment.Center) {
-                WabiIcon(Glyph.Arrow, SumiBg)
             }
         }
     }
@@ -203,15 +209,15 @@ private fun Thumb(control: Controller, zone: Int, visible: Boolean, close: () ->
     val seconds = control.observe { it.waitSeconds }
     val enabled = visible && control.observe { it.ready } && seconds == 0 && zone / 6 !in control.sides
     Column(Modifier.fillMaxWidth().background(SumiSurface, DockShape)
-        .border(.75.dp, KaresansuiGold.copy(alpha = .35f), DockShape).padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        .border(.75.dp, KaresansuiGold.copy(alpha = .35f), DockShape).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("${label(zone)} · ${control.names[zone]}", Modifier.weight(1f), fontSize = 15.sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
             IconButton(onClick = { editing = true }, enabled = visible, modifier = Modifier.size(40.dp)) {
                 WabiIcon(Glyph.Edit, KareMuted, Modifier.size(17.dp), "修改区名")
             }
-            if (seconds > 0) Text("冷却 ${seconds}s", color = TerracottaRed)
+            if (seconds > 0) Text("请稍候 ${seconds} 秒", color = TerracottaRed, fontSize = 13.sp)
             else Column(horizontalAlignment = Alignment.End) {
                 Text("设定 ${value ?: "—"} Pa", color = KaresansuiGold, fontSize = 16.sp)
                 control.observe(zone) { it.live[zone] }?.let {

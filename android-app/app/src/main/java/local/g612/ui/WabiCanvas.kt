@@ -187,7 +187,7 @@ internal fun OrientationDiagramCanvas(mapper: ZoneOrientationMapper) {
         repeat(2) { side ->
             val first = mapper.uiToProtocol(side, 0)
             val last = mapper.uiToProtocol(side, 5)
-            val group = if (first < 6) "A" else "B"
+            val origin = if (first < 6) "原左" else "原右"
             val color = if (first < 6) LeftSideDot else RightSideDot
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Canvas(Modifier.weight(1f).width(74.dp).padding(4.dp)) {
@@ -211,7 +211,7 @@ internal fun OrientationDiagramCanvas(mapper: ZoneOrientationMapper) {
                         drawLine(color, tip, tip + Offset(offset * 5.dp.toPx(), -direction * 5.dp.toPx()), 1.35.dp.toPx())
                     }
                 }
-                Text("${if (side == 0) "左席" else "右席"}  ·  $group${first % 6 + 1} → $group${last % 6 + 1}",
+                Text("${if (side == 0) "左席" else "右席"} · $origin ${first % 6 + 1}→${last % 6 + 1}",
                     color = color, fontSize = 12.sp)
             }
         }
@@ -225,7 +225,9 @@ internal fun LimitsRuler(limits: Limits) {
         drawLine(SumiTrack, position(1500), position(7500), 5.dp.toPx(), StrokeCap.Round)
         drawLine(MineralGradient, position(limits.low), position(limits.high), 5.dp.toPx(), StrokeCap.Round)
         for (value in 1500..7500 step 500) drawCircle(SumiSurface, 1.dp.toPx(), position(value))
+        drawCircle(SumiSurface, 5.5.dp.toPx(), position(limits.low))
         drawCircle(CeladonMist, 4.dp.toPx(), position(limits.low))
+        drawCircle(SumiSurface, 5.5.dp.toPx(), position(limits.high))
         drawCircle(KaresansuiGold, 4.dp.toPx(), position(limits.high))
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
