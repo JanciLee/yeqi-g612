@@ -1,0 +1,26 @@
+{"event":"connect","timeMs":1797148595211,"address":"00:11:22:33:44:55","bondState":10,"transport":"LE"}
+{"event":"connection","timeMs":1797148599313,"status":0,"state":2}
+{"event":"mtu","timeMs":1797148601581,"requested":128,"mtu":128,"status":0}
+{"event":"discovery","timeMs":1797148601593,"status":0}
+{"event":"skip2901","timeMs":1797148601594,"reason":"optional reads omitted to avoid authentication"}
+{"event":"cccdRequest","timeMs":1797148601599,"uuid":"0000fff1-0000-1000-8000-00805f9b34fb","hex":"0100"}
+{"event":"cccdResult","timeMs":1797148601625,"uuid":"0000fff1-0000-1000-8000-00805f9b34fb","status":0}
+{"event":"notification","timeMs":1797148601728,"uuid":"0000fff1-0000-1000-8000-00805f9b34fb","length":18,"raw":"AA020FDF10870FC507EC14FA145A0574BBBB"}
+{"event":"notification","timeMs":1797148602060,"uuid":"0000fff1-0000-1000-8000-00805f9b34fb","length":37,"raw":"55550FA00FA00FA005DC0FA00FA00FA00FA00FA005DC05DC0FA005DC05DC1D4C050AFABBBB"}
+{"event":"settings","timeMs":1797148602062,"values":[4000,4000,4000,1500,4000,4000,4000,4000,4000,1500,1500,4000,1500,1500,7500,5]}
+{"event":"notification","timeMs":1797148602336,"uuid":"0000fff1-0000-1000-8000-00805f9b34fb","length":18,"raw":"AA011227096909FA05920707110E031DBBBB"}
+{"event":"notification","timeMs":1797148602798,"uuid":"0000fff1-0000-1000-8000-00805f9b34fb","length":37,"raw":"55550FA00FA00FA005DC0FA00FA00FA00FA00FA005DC05DC0FA005DC05DC1D4C050AFABBBB"}
+{"event":"settings","timeMs":1797148602800,"values":[4000,4000,4000,1500,4000,4000,4000,4000,4000,1500,1500,4000,1500,1500,7500,5]}
+{"event":"stableBaseline","timeMs":1797148602801,"values":[4000,4000,4000,1500,4000,4000,4000,4000,4000,1500,1500,4000,1500,1500,7500,5]}
+{"event":"write","timeMs":1797148602806,"command":"LA3","variant":1,"raw":"4C4133","type":2,"accepted":true}
+{"event":"notification","timeMs":1797148602809,"uuid":"0000fff1-0000-1000-8000-00805f9b34fb","length":18,"raw":"AA020FE510880FC807D814C114C7059EBBBB"}
+{"event":"writeResult","timeMs":1797148603069,"status":0}
+{"event":"notification","timeMs":1797148603084,"uuid":"0000fff1-0000-1000-8000-00805f9b34fb","length":37,"raw":"55550FA00FA00FA007D00FA00FA00FA00FA00FA005DC05DC0FA005DC05DC1D4C050AF0BBBB"}
+{"event":"settings","timeMs":1797148603086,"values":[4000,4000,4000,2000,4000,4000,4000,4000,4000,1500,1500,4000,1500,1500,7500,5]}
+{"event":"hit","timeMs":1797148603087,"variant":1,"zone4":2000}
+{"event":"write","timeMs":1797148603090,"command":"LS3","variant":1,"raw":"4C5333","type":2,"accepted":true}
+{"event":"writeResult","timeMs":1797148603307,"status":0}
+{"event":"notification","timeMs":1797148603339,"uuid":"0000fff1-0000-1000-8000-00805f9b34fb","length":18,"raw":"AA011227096A09FC0594070611110324BBBB"}
+{"event":"notification","timeMs":1797148603553,"uuid":"0000fff1-0000-1000-8000-00805f9b34fb","length":37,"raw":"55550FA00FA00FA005DC0FA00FA00FA00FA00FA005DC05DC0FA005DC05DC1D4C050AFABBBB"}
+{"event":"settings","timeMs":1797148603554,"values":[4000,4000,4000,1500,4000,4000,4000,4000,4000,1500,1500,4000,1500,1500,7500,5]}
+{"event":"end","timeMs":1797148603558,"reason":"restored exact baseline"}

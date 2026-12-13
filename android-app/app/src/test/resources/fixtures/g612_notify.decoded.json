@@ -1,0 +1,966 @@
+{
+  "frames": [
+    {
+      "timeMs": 1797148349352,
+      "packetLine": 8,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 CB 08 91 09 CC 05 ED 07 8A 11 7C 05 05 BB BB",
+      "checksum": "0505",
+      "side": "left",
+      "pressurePa": [
+        4555,
+        2193,
+        2508,
+        1517,
+        1930,
+        4476
+      ]
+    },
+    {
+      "timeMs": 1797148349367,
+      "packetLine": 9,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148349514,
+      "packetLine": 10,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D4 10 C8 10 A2 11 E1 14 0E 0F 4F 04 8B BB BB",
+      "checksum": "048B",
+      "side": "right",
+      "pressurePa": [
+        4052,
+        4296,
+        4258,
+        4577,
+        5134,
+        3919
+      ]
+    },
+    {
+      "timeMs": 1797148349979,
+      "packetLine": 11,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148349985,
+      "packetLine": 12,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 CC 08 94 09 CF 05 F6 07 4D 11 7C 04 D8 BB BB",
+      "checksum": "04D8",
+      "side": "left",
+      "pressurePa": [
+        4556,
+        2196,
+        2511,
+        1526,
+        1869,
+        4476
+      ]
+    },
+    {
+      "timeMs": 1797148350786,
+      "packetLine": 13,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148350791,
+      "packetLine": 14,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D2 10 C4 10 A6 11 E6 14 0B 0F 52 04 8E BB BB",
+      "checksum": "048E",
+      "side": "right",
+      "pressurePa": [
+        4050,
+        4292,
+        4262,
+        4582,
+        5131,
+        3922
+      ]
+    },
+    {
+      "timeMs": 1797148351088,
+      "packetLine": 15,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148351092,
+      "packetLine": 16,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 CA 08 97 09 D2 05 FA 07 1A 11 7D 04 AE BB BB",
+      "checksum": "04AE",
+      "side": "left",
+      "pressurePa": [
+        4554,
+        2199,
+        2514,
+        1530,
+        1818,
+        4477
+      ]
+    },
+    {
+      "timeMs": 1797148351769,
+      "packetLine": 17,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148351777,
+      "packetLine": 18,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D2 10 C6 10 A4 11 EA 14 0E 0F 4E 04 91 BB BB",
+      "checksum": "0491",
+      "side": "right",
+      "pressurePa": [
+        4050,
+        4294,
+        4260,
+        4586,
+        5134,
+        3918
+      ]
+    },
+    {
+      "timeMs": 1797148351785,
+      "packetLine": 19,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148351999,
+      "packetLine": 20,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 C8 08 99 09 D6 05 FA 06 EC 11 7E 05 84 BB BB",
+      "checksum": "0584",
+      "side": "left",
+      "pressurePa": [
+        4552,
+        2201,
+        2518,
+        1530,
+        1772,
+        4478
+      ]
+    },
+    {
+      "timeMs": 1797148352293,
+      "packetLine": 21,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148353061,
+      "packetLine": 22,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D3 10 C7 10 AF 11 F3 14 0B 0F 51 04 A7 BB BB",
+      "checksum": "04A7",
+      "side": "right",
+      "pressurePa": [
+        4051,
+        4295,
+        4271,
+        4595,
+        5131,
+        3921
+      ]
+    },
+    {
+      "timeMs": 1797148353147,
+      "packetLine": 23,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148353153,
+      "packetLine": 24,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 C9 08 96 09 D4 05 F7 06 CC 11 7F 05 5E BB BB",
+      "checksum": "055E",
+      "side": "left",
+      "pressurePa": [
+        4553,
+        2198,
+        2516,
+        1527,
+        1740,
+        4479
+      ]
+    },
+    {
+      "timeMs": 1797148353907,
+      "packetLine": 25,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148353954,
+      "packetLine": 26,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D3 10 C8 10 A4 11 E1 14 0B 0F 65 04 9F BB BB",
+      "checksum": "049F",
+      "side": "right",
+      "pressurePa": [
+        4051,
+        4296,
+        4260,
+        4577,
+        5131,
+        3941
+      ]
+    },
+    {
+      "timeMs": 1797148353963,
+      "packetLine": 27,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148354237,
+      "packetLine": 28,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 CA 08 99 09 D3 05 F2 06 B0 11 7E 05 3F BB BB",
+      "checksum": "053F",
+      "side": "left",
+      "pressurePa": [
+        4554,
+        2201,
+        2515,
+        1522,
+        1712,
+        4478
+      ]
+    },
+    {
+      "timeMs": 1797148354336,
+      "packetLine": 29,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148354600,
+      "packetLine": 30,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D6 10 C8 10 9B 11 D1 14 0F 0F 64 04 8C BB BB",
+      "checksum": "048C",
+      "side": "right",
+      "pressurePa": [
+        4054,
+        4296,
+        4251,
+        4561,
+        5135,
+        3940
+      ]
+    },
+    {
+      "timeMs": 1797148355295,
+      "packetLine": 31,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148355423,
+      "packetLine": 32,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 CB 08 9B 09 D6 05 F5 06 94 11 80 05 2E BB BB",
+      "checksum": "052E",
+      "side": "left",
+      "pressurePa": [
+        4555,
+        2203,
+        2518,
+        1525,
+        1684,
+        4480
+      ]
+    },
+    {
+      "timeMs": 1797148355429,
+      "packetLine": 33,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148355900,
+      "packetLine": 34,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D4 10 CA 10 96 11 C6 14 10 0F 65 04 7E BB BB",
+      "checksum": "047E",
+      "side": "right",
+      "pressurePa": [
+        4052,
+        4298,
+        4246,
+        4550,
+        5136,
+        3941
+      ]
+    },
+    {
+      "timeMs": 1797148355907,
+      "packetLine": 35,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148356689,
+      "packetLine": 36,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 CB 08 9F 09 D5 05 F8 06 79 11 82 05 1B BB BB",
+      "checksum": "051B",
+      "side": "left",
+      "pressurePa": [
+        4555,
+        2207,
+        2517,
+        1528,
+        1657,
+        4482
+      ]
+    },
+    {
+      "timeMs": 1797148356695,
+      "packetLine": 37,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148356698,
+      "packetLine": 38,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D4 10 C9 10 92 11 BE 14 12 0F 64 04 72 BB BB",
+      "checksum": "0472",
+      "side": "right",
+      "pressurePa": [
+        4052,
+        4297,
+        4242,
+        4542,
+        5138,
+        3940
+      ]
+    },
+    {
+      "timeMs": 1797148356967,
+      "packetLine": 39,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148357430,
+      "packetLine": 40,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 C8 08 9C 09 DB 05 FA 06 64 11 81 05 07 BB BB",
+      "checksum": "0507",
+      "side": "left",
+      "pressurePa": [
+        4552,
+        2204,
+        2523,
+        1530,
+        1636,
+        4481
+      ]
+    },
+    {
+      "timeMs": 1797148357612,
+      "packetLine": 41,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148357692,
+      "packetLine": 42,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D6 10 C9 10 94 11 C0 14 0F 0F 65 04 76 BB BB",
+      "checksum": "0476",
+      "side": "right",
+      "pressurePa": [
+        4054,
+        4297,
+        4244,
+        4544,
+        5135,
+        3941
+      ]
+    },
+    {
+      "timeMs": 1797148358293,
+      "packetLine": 43,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148358314,
+      "packetLine": 44,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 C8 08 9D 09 D8 05 EC 06 58 11 81 04 EB BB BB",
+      "checksum": "04EB",
+      "side": "left",
+      "pressurePa": [
+        4552,
+        2205,
+        2520,
+        1516,
+        1624,
+        4481
+      ]
+    },
+    {
+      "timeMs": 1797148358506,
+      "packetLine": 45,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148359034,
+      "packetLine": 46,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D6 10 CA 10 90 11 BE 14 11 0F 68 04 76 BB BB",
+      "checksum": "0476",
+      "side": "right",
+      "pressurePa": [
+        4054,
+        4298,
+        4240,
+        4542,
+        5137,
+        3944
+      ]
+    },
+    {
+      "timeMs": 1797148359633,
+      "packetLine": 47,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148359639,
+      "packetLine": 48,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 C8 08 9D 09 D9 05 E5 06 49 11 83 04 D8 BB BB",
+      "checksum": "04D8",
+      "side": "left",
+      "pressurePa": [
+        4552,
+        2205,
+        2521,
+        1509,
+        1609,
+        4483
+      ]
+    },
+    {
+      "timeMs": 1797148359645,
+      "packetLine": 49,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148360083,
+      "packetLine": 50,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D6 10 C9 10 92 11 BD 14 12 0F 63 04 72 BB BB",
+      "checksum": "0472",
+      "side": "right",
+      "pressurePa": [
+        4054,
+        4297,
+        4242,
+        4541,
+        5138,
+        3939
+      ]
+    },
+    {
+      "timeMs": 1797148360169,
+      "packetLine": 51,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148360575,
+      "packetLine": 52,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 01 11 C8 08 9D 09 D8 05 D6 06 3E 11 82 04 BC BB BB",
+      "checksum": "04BC",
+      "side": "left",
+      "pressurePa": [
+        4552,
+        2205,
+        2520,
+        1494,
+        1598,
+        4482
+      ]
+    },
+    {
+      "timeMs": 1797148360738,
+      "packetLine": 53,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "55 55 0F A0 0F A0 0F A0 05 DC 05 DC 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 0F A0 05 DC 05 DC 1D 4C 05 0A C8 BB BB",
+      "checksum": "0AC8",
+      "setpointsPa": [
+        4000,
+        4000,
+        4000,
+        1500,
+        1500,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "startPa": 1500,
+      "valleyPa": 1500,
+      "peakPa": 7500,
+      "delaySeconds": 5
+    },
+    {
+      "timeMs": 1797148360864,
+      "packetLine": 54,
+      "uuid": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "raw": "AA 02 0F D5 10 CB 10 8F 11 BB 14 11 0F 67 04 71 BB BB",
+      "checksum": "0471",
+      "side": "right",
+      "pressurePa": [
+        4053,
+        4299,
+        4239,
+        4539,
+        5137,
+        3943
+      ]
+    }
+  ],
+  "rejectedCandidates": {},
+  "skippedBytes": {},
+  "trailingHex": {}
+}
