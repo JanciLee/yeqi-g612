@@ -27,6 +27,8 @@ class Controller(
     private val handler = Handler(Looper.getMainLooper())
     private val transport = factory(this)
     private val prefs = store.prefs
+    var mapper by mutableStateOf(ZoneOrientationMapper(store.orientation))
+        private set
     var haptics by mutableStateOf(prefs.getBoolean("haptics", true))
         private set
     var protected by mutableStateOf(prefs.getBoolean("protect", false))
@@ -60,22 +62,22 @@ class Controller(
 
     private fun readStatus(): Status {
         val now = elapsedRealtime()
-        return Status(engine.phase, engine.message, engine.settings, engine.plan, engine.done,
+        return Status(engine.phase, engine.message, mapper.display(engine.settings), engine.plan, engine.done,
             engine.budget.remaining(now), ((engine.budget.waitMs(now) + 999L) / 1000L).toInt(),
-            engine.live(now), session.maintaining, session.reconnecting)
+            mapper.display(engine.live(now)), session.maintaining, session.reconnecting)
     }
 
     private fun publish() {
         if (session.maintaining != status.maintaining) keepAlive(session.maintaining)
         status = readStatus()
-        if (!status.ready || locked || preview?.baseline != status.settings) preview = null
+        if (!status.ready || locked || preview?.baseline != engine.settings) preview = null
     }
 
     private fun protections() {
         if (protected && elapsedRealtime() - lastTouch >= 30_000L) locked = true
         engine.guard.strongLock = locked
         engine.guard.limits = limits
-        engine.guard.lockedSides = sides
+        engine.guard.lockedSides = mapper.protocolSides(sides)
     }
 
     fun interact() {
@@ -193,6 +195,12 @@ class Controller(
         prefs.edit().putBoolean("lock$side", side in sides).apply()
         protections()
     }
+    fun changeOrientation(value: OrientationConfig) = action {
+        dismiss()
+        store.orientation = value
+        mapper = ZoneOrientationMapper(value)
+        protections()
+    }
     fun changeLimits(value: Limits) = action {
         limits = value
         prefs.edit().putInt("min", value.low).putInt("max", value.high).apply()
@@ -209,7 +217,7 @@ class Controller(
     fun save(name: String, scope: Scope) = action {
         engine.tick()
         require(engine.phase == Phase.Ready && name.isNotBlank()) { "请先同步并填写名称" }
-        val preset = Preset(name.trim(), scope, scope.zones.map { engine.settings[it] })
+        val preset = Preset(name.trim(), scope, scope.zones.map { engine.settings[mapper.uiToProtocol(it)] })
         updatePresets(presets.filterNot { it.name == preset.name && it.scope == scope } + preset)
     }
     fun delete(preset: Preset) = action { updatePresets(presets - preset) }
@@ -217,10 +225,10 @@ class Controller(
         require(store.savePresets(next)) { "预设存储失败" }
         presets = next
     }
-    fun preview(targets: Map<Int, Int>) = action { preview = engine.preview(targets) }
+    fun preview(targets: Map<Int, Int>) = action { preview = engine.preview(mapper.protocolTargets(targets)) }
     fun restore() = action { preview = engine.restore() }
     fun dismiss() { preview = null }
     fun confirm(plan: Plan) = action { if (preview == plan) { dismiss(); engine.confirm(plan) } }
-    fun nudge(zone: Int, delta: Int) = action { engine.nudge(zone, delta) }
+    fun nudge(zone: Int, delta: Int) = action { engine.nudge(mapper.uiToProtocol(zone), delta) }
     fun stop() { engine.stop(); publish() }
 }

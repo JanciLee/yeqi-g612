@@ -1,23 +1,21 @@
 package local.g612.ui
 
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material3.*
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -28,100 +26,108 @@ import local.g612.Scope
 @Composable
 internal fun Bed(control: Controller, scope: Scope, selected: Int?, switch: (Scope) -> Unit, select: (Int) -> Unit) {
     var chart by rememberSaveable { mutableStateOf(false) }
-    ScopePicker(scope, switch)
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(if (chart) "实时压力" else "舒适度档位", fontSize = 19.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-        TextButton(onClick = { chart = !chart }) { Text(if (chart) "查看舒适度  ↗" else "查看压力图  ↗") }
+    WabiScopePicker(scope, switch)
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(if (chart) "实 时 墨 韵" else "床 榻 承 托", Modifier.weight(1f), letterSpacing = 1.5.sp)
+            Box(Modifier.heightIn(min = 40.dp).clip(PillShape).background(SumiSurface).border(Hairline, PillShape)
+                .clickable(role = Role.Button) { chart = !chart }.padding(horizontal = 14.dp),
+                contentAlignment = Alignment.Center) {
+                Text(if (chart) "压力图 ⇄ 舒适度" else "舒适度 ⇄ 压力图", color = KaresansuiGold, fontSize = 13.sp)
+            }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Note(if (chart) "● 实测 Pa" else "柔 · 青釉", CeladonMist)
+            Spacer(Modifier.weight(1f).height(1.dp).background(if (chart) SumiHairline else SumiTrack))
+            Note(if (chart) "┄ 目标 Pa" else "实 · 沙金", KaresansuiGold)
+        }
     }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(if (chart) "● 实测 / Pa" else "柔软", color = Moon, fontSize = 13.sp)
-        Text(if (chart) "┄ 目标 / Pa" else "设定 / Pa   ·   偏硬", color = Amber, fontSize = 13.sp)
+    WabiCard(padding = 10.dp, gap = 2.dp) {
+        Spacer(Modifier.align(Alignment.CenterHorizontally).fillMaxWidth(.44f).height(3.dp).background(SumiHairline, PillShape))
+        Text("床头", Modifier.align(Alignment.CenterHorizontally), color = MossFaint,
+            fontSize = 10.sp, lineHeight = 14.sp, letterSpacing = 3.sp)
+        Box(Modifier.fillMaxWidth()) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (scope != Scope.RIGHT) Side(control, 0, selected, chart, select)
+                if (scope != Scope.LEFT) Side(control, 1, selected, chart, select)
+            }
+            if (scope == Scope.BOTH) FabricSeam(Modifier.matchParentSize())
+        }
     }
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-        if (scope != Scope.RIGHT) Side(control, 0, selected, chart, select)
-        if (scope == Scope.BOTH) VerticalDivider(color = Line)
-        if (scope != Scope.LEFT) Side(control, 1, selected, chart, select)
-    }
-    Text("轻点分区，单次调节 500 Pa  ·  长按不连发", color = Muted, fontSize = 12.sp)
+    Note("轻点分区，单次调节 500 Pa  ·  长按不连发")
 }
 
 @Composable
 private fun RowScope.Side(control: Controller, side: Int, selected: Int?, chart: Boolean, select: (Int) -> Unit) {
     val locked = side in control.sides
-    val state = control.status
-    val zones = (side * 6 until side * 6 + 6).toList()
-    Column(Modifier.weight(1f).background(Panel, Round).padding(6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Row(Modifier.fillMaxWidth().padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(if (side == 0) "左侧" else "右侧", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            TextButton(onClick = { control.toggleSide(side) }, enabled = !control.locked && state.task == null,
-                contentPadding = PaddingValues(6.dp)) {
-                Icon(Icons.Default.Lock, null, Modifier.size(14.dp), tint = if (locked) Amber else Muted)
-                Text(if (locked) " 已锁" else " 锁定", fontSize = 12.sp, color = if (locked) Amber else Muted)
+    val editable = !control.locked && control.observe { it.task == null }
+    Column(Modifier.weight(1f)) {
+        Row(Modifier.fillMaxWidth().padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Spacer(Modifier.size(5.dp).background(if (side == 0) LeftSideDot else RightSideDot, PillShape))
+            Text(if (side == 0) "左席" else "右席", Modifier.weight(1f).padding(start = 6.dp),
+                letterSpacing = 2.sp, fontSize = 13.sp)
+            Box(Modifier.height(40.dp).clip(PillShape).clickable(enabled = editable, role = Role.Button) {
+                control.toggleSide(side)
+            }, contentAlignment = Alignment.Center) {
+                val color = if (locked) KaresansuiGold else MossFaint
+                Row(Modifier.height(28.dp).then(if (locked) Modifier.background(GoldTint, PillShape)
+                    .border(.75.dp, color, PillShape) else Modifier).padding(horizontal = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    WabiIcon(if (locked) Glyph.Locked else Glyph.Open, color, Modifier.size(14.dp))
+                    Text(if (locked) "已锁" else "锁定", color = color, fontSize = 12.sp)
+                }
             }
         }
-        if (chart) Pressure(zones.map { state.live[it] }, zones.map { state.settings.getOrNull(it) })
-        zones.forEach { zone ->
-            val goal = state.settings.getOrNull(zone)
-            val live = state.live[zone]
-            val active = selected == zone && !locked
-            val shape = RoundedCornerShape(12.dp)
-            Surface(onClick = { select(zone) }, enabled = !control.locked && !locked && state.task == null,
-                color = if (active) Amber.copy(alpha = .11f) else Color(0xFF14191F), shape = shape,
-                border = if (active) BorderStroke(1.dp, Amber) else null) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 9.dp, vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(control.names[zone], Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, color = if (locked) Muted else Ink, fontSize = 14.sp)
-                        if (chart) Text("${live ?: "—"} / ", color = Moon, fontSize = 13.sp)
-                        Text("${goal ?: "—"}", color = if (locked) Muted else Amber, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                    }
-                    if (!chart) Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                        repeat(13) { index ->
-                            val filled = goal != null && goal >= 1500 + index * 500
-                            val color = if (!filled || locked) Line else if (index < 5) Moon else Amber
-                            Box(Modifier.weight(1f).height(5.dp).background(color, Round))
-                        }
-                    }
+        Column(Modifier.graphicsLayer { alpha = if (locked) .44f else 1f }) {
+            AnimatedVisibility(chart, enter = expandVertically(tween(420)) + fadeIn(tween(420)),
+                exit = shrinkVertically(tween(420)) + fadeOut(tween(420))) {
+                Column { PressureMountainCanvas(control, side) }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                repeat(6) { index ->
+                    val zone = side * 6 + index
+                    ZonePad(control, zone, chart, selected == zone && !locked, editable && !locked) { select(zone) }
                 }
             }
         }
     }
 }
 
+private fun padColor(goal: Int?): Color = when {
+    goal == null -> SumiElevated
+    goal <= 3000 -> CeladonMist.copy(alpha = .04f + .06f * ((goal - 1500) / 1500f).coerceIn(0f, 1f)).compositeOver(SumiElevated)
+    goal >= 5000 -> KaresansuiGold.copy(alpha = .05f + .09f * ((goal - 5000) / 2500f).coerceIn(0f, 1f)).compositeOver(SumiElevated)
+    else -> Color(0xFF1D1B18)
+}
+
 @Composable
-private fun Pressure(live: List<Int?>, targets: List<Int?>) {
-    val ceiling = maxOf(7500, (live + targets).filterNotNull().maxOrNull() ?: 0).toFloat()
-    val animated = live.map { animateFloatAsState((it ?: 0) / ceiling, tween(450), label = "pressure") }
-    Canvas(Modifier.fillMaxWidth().height(126.dp).padding(9.dp)) {
-        val gap = size.width / 5f
-        repeat(4) { index ->
-            val height = size.height * index / 3f
-            drawLine(Line, Offset(0f, height), Offset(size.width, height), 1.dp.toPx())
+private fun ZonePad(control: Controller, zone: Int, chart: Boolean, active: Boolean, enabled: Boolean, select: () -> Unit) {
+    val goal = control.observe(zone) { it.settings.getOrNull(zone) }
+    val base = padColor(goal)
+    val background by animateColorAsState(if (active) GoldTint.compositeOver(base) else base, tween(400), label = "宣纸光晕")
+    val border = if (active) BorderStroke(1.dp, KaresansuiGold) else Hairline
+    Column(Modifier.fillMaxWidth().clip(PadShape).background(background).border(border, PadShape)
+        .semantics { selected = active }.clickable(enabled = enabled, role = Role.Button, onClick = select)
+        .animateContentSize(tween(420)).heightIn(min = if (chart) 44.dp else 52.dp)
+        .padding(horizontal = if (chart) 7.dp else 10.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(control.names[zone], Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 13.sp)
+            if (chart) LiveValue(control, zone)
+            Text("${goal ?: "—"}", color = KaresansuiGold, maxLines = 1,
+                fontSize = if (chart) 13.sp else 14.sp, fontWeight = FontWeight.Medium)
         }
-        fun point(index: Int, fraction: Float) = Offset(index * gap, size.height * (1 - fraction))
-        if (live.all { it != null }) {
-            val curve = Path()
-            animated.forEachIndexed { index, value ->
-                val end = point(index, value.value)
-                drawLine(Moon.copy(alpha = .18f), end, Offset(end.x, size.height), gap * .46f, StrokeCap.Round)
-                if (index == 0) curve.moveTo(end.x, end.y)
-                else {
-                    val middle = end.x - gap / 2
-                    curve.cubicTo(middle, point(index - 1, animated[index - 1].value).y, middle, end.y, end.x, end.y)
-                }
-                drawCircle(Moon, 3.dp.toPx(), end)
+        if (!chart) {
+            val fraction = (((goal ?: 1500) - 1500) / 6000f).coerceIn(0f, 1f)
+            Box(Modifier.fillMaxWidth().height(3.dp).background(SumiTrack, PillShape)) {
+                Spacer(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(MineralGradient, PillShape))
             }
-            drawPath(curve, Moon, style = Stroke(2.dp.toPx()))
-        }
-        if (targets.all { it != null }) {
-            val path = Path()
-            targets.forEachIndexed { index, value ->
-                val point = point(index, value!! / ceiling)
-                if (index == 0) path.moveTo(point.x, point.y) else path.lineTo(point.x, point.y)
-            }
-            drawPath(path, Amber, style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 7f))))
         }
     }
-    Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-        repeat(6) { Text("${it + 1}", color = Muted, fontSize = 11.sp) }
-    }
+}
+
+@Composable
+private fun LiveValue(control: Controller, zone: Int) {
+    val value = control.observe(zone) { it.live[zone] }
+    Text("${value ?: "—"} / ", color = CeladonMist, maxLines = 1, fontSize = 12.sp)
 }

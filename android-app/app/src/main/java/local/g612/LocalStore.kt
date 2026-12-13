@@ -26,6 +26,12 @@ private fun JSONArray.ints() = List(length()) { getInt(it) }
 
 class LocalStore(context: Context) : Journal {
     val prefs = context.getSharedPreferences("night", Context.MODE_PRIVATE)
+    var orientation: OrientationConfig
+        get() = OrientationConfig(prefs.getBoolean("swapSides", false), prefs.getBoolean("reverseHeadFoot", false))
+        set(value) {
+            prefs.edit().putBoolean("swapSides", value.swapSides)
+                .putBoolean("reverseHeadFoot", value.reverseHeadFoot).apply()
+        }
     private val boot = Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, -1)
     var bound: Device? = prefs.getString("mac", null)?.let { Device(it, prefs.getString("name", null) ?: "G612") }
         private set
